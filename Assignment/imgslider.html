@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>slider</title>
+    <link rel="stylesheet" href="imgslider.css">
+</head>
+<body>
+    <div class="conatainer">
+        <img src="arrow.png" class="arrow left">
+
+        <div class="frame">
+            <div class="slider">
+                 <img src="pin3.jpg" class="image">
+                 <img src="pin4.jpg" class="image">
+                 <img src="pin5.jpg" class="image">
+            </div>
+        </div>
+
+        <img src="arrow.png" class="arrow right">
+    </div>
+</body>
+
+<script>
+    const left=document.querySelector('.left');
+    const right=document.querySelector('.right');
+    const slider=document.querySelector('.slider');
+    const images=document.querySelectorAll('.image');
+
+    let slidenumber =1;
+    const length = images.length;
+
+    const nextSlide = ()=>{
+        slider.style.transform = `translateX(-${slidenumber*800}px)`;
+            slidenumber++;
+
+    };
+    const prevSlide = ()=>{
+        slider.style.transform = `translateX(-${(slidenumber-2)*800}px)`;
+            slidenumber--;
+
+    };
+
+
+
+    const getFirstSlide = ()=>{
+        slider.style.transform = `translateX(0px)`;
+        slidenumber = 1;
+
+    };
+     const getLastSlide = ()=>{
+        slider.style.transform = `translateX(-${(length-1)*800}px)`;
+        slidenumber = length;
+
+    };
+
+
+
+    right.addEventListener('click',()=> {
+       slidenumber < length ? nextSlide() : getFirstSlide();
+        
+    });
+    left.addEventListener('click',()=> {
+       slidenumber > 1 ? prevSlide(): getLastSlide();
+        
+    });
+    
+</script>
+</html>

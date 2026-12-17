@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List</title>
+    <link rel="stylesheet" href="todolist.css">
+</head>
+<body>
+
+    <h1>To-Do-List</h1>
+    <input type="text" id="taskInput" placeholder="Enter a new task">
+    <button onclick="addTask()">Add</button> 
+
+    <ul id="taskList"></ul>
+
+</body>
+<script>
+
+function addTask() {
+    const taskInput = document.getElementById('taskInput');
+    const taskText = taskInput.value.trim();
+    if (taskText === '') {
+        alert(`Please enter a task`);
+        return;
+    }
+
+    const li = document.createElement('li');
+    li.textContent = taskText;
+
+    li.onclick = function() {
+        this.classList.toggle('completed');
+    };
+
+    const deletButton = document.createElement('button');
+    deletButton.textContent = 'Delete';
+    deletButton.className = 'delete';
+    deletButton.onclick = function() {
+        this.parentElement.remove();
+    };
+
+    li.appendChild(deletButton);
+    document.getElementById('taskList').appendChild(li);
+
+    taskInput.value = '';
+}
+
+</script>
+</html>

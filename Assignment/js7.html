@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>assignment</title>
+    <link rel="stylesheet" href="js7.css">
+
+    
+</head>
+<body>
+    <center>
+<div class="col-lg-12">
+      <h4>Desired output</h4>
+      <br>
+
+    <div id="counter">
+        0
+    </div>
+    <br>
+
+    <p align="center">
+        <input type="button"  value="START"  onclick="start_watch()">
+        <input type="button"  value="PAUSE"  onclick="stop_watch()">
+        <input type="button"  value="RESET"  onclick="reset()">
+    </p>
+</div>
+ </center>
+</body>
+<script>
+    var count=0,interval;
+    function increase()
+    {
+        count++;
+        document.getElementById("counter").innerHTML=count;
+    }
+
+    function start_watch()
+    {
+        interval=setInterval("increase()",1000);
+    }
+
+    function stop_watch()
+    {
+        clearInterval(interval);
+    }
+
+    function reset()
+    {
+        document.getElementById("counter").innerHTML=0;
+        count=0;
+    }
+</script>
+</html>

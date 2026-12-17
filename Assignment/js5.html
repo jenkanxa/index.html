@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>form-assignment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+</body>
+<script>
+  let i =1;
+
+  document.write("<center><table border='0'width='50%' cellspacing='20' style='border: 2px solid gray;'>");
+     document.write("<tr>");
+    document.write("<th>S.no.</th>");
+    document.write("<th>Student name</th>");
+    document.write("<th>Date of birth</th>");
+    document.write("<th>Mobile number</th>");
+    document.write("<th>Email id</th>");
+    document.write("</tr>");
+
+    while(i<=15){
+      document.write("<tr>");
+      document.write("<td>"+ i ,"</td>");
+      document.write("<td><input type='text'></td>");
+      document.write("<td><input type='date'></td>");
+      document.write("<td><input type='text'></td>");
+      document.write("<td><input type='email'></td>");
+      document.write("</tr>");
+
+      i++;
+
+    };
+    
+   
+ 
+  document.write("</center></table")
+</script>
+</html>

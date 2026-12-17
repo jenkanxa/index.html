@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>assignment</title>
+     <link rel="stylesheet" href="js8.css">
+</head>
+<body>
+<div clasd="editor-container">
+        <div class="toolbar">
+            <button onclick="execCmd('bold')"> <b>B</b >        </button>  
+            <button onclick="execCmd('italic')"> <i>I</i>       </button>
+            <button onclick="execCmd('underline')"> <u>U</u>            </button>
+            <select onchange="execCmd('fontsize', this.value)">
+                <option value="3">Normal</option>
+                <option value="1">Small</option>
+                <option value="2">Medium</option>
+                <option value="4">Large</option>
+                <option value="5">X-Large</option>
+                <option value="6">XX-Large</option>
+                <option value="7">Huge</option>
+            </select>
+            <input type="color" onchange="execCmd('forecolor', this.value)">
+            <button onclick="execCmd('undo')">Undo</button>
+            <button onclick="execCmd('redo')">Redo</button>
+        </div>
+
+        <div id="editor" contenteditable="true"></div>
+</div>
+</body>
+<script>
+    function execCmd(command, value = null)
+    {
+        document.execCommand(command, false, value);
+    }
+
+   // Enable the default font size on page load 
+    window.onload = () => {
+        document.getElementById('editor').focus();
+    };
+</script>
+</html>
